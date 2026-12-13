@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd9e8"/><stop offset="1" stop-color="#d9f4ec"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb6c9"/><stop offset="1" stop-color="#2a8fb0"/>
+    </linearGradient>
+    <clipPath id="lens"><circle cx="232" cy="236" r="150"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#3f9a6b"/>
+  <!-- 바탕 잎 무늬 -->
+  <g fill="#4fae7b" opacity=".55">
+    <ellipse cx="70" cy="440" rx="80" ry="34" transform="rotate(-35 70 440)"/>
+    <ellipse cx="460" cy="70" rx="80" ry="34" transform="rotate(-35 460 70)"/>
+  </g>
+  <!-- 돋보기 렌즈 안 섬 풍경 -->
+  <g clip-path="url(#lens)">
+    <rect x="70" y="80" width="330" height="320" fill="url(#sky)"/>
+    <circle cx="315" cy="150" r="30" fill="#ffe27a"/>
+    <rect x="70" y="268" width="330" height="140" fill="url(#sea)"/>
+    <path d="M90 300 q20 -8 40 0 t40 0" stroke="#bfeaf2" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M290 340 q20 -8 40 0 t40 0" stroke="#bfeaf2" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 섬 -->
+    <ellipse cx="225" cy="290" rx="120" ry="40" fill="#f6dc9a"/>
+    <ellipse cx="225" cy="282" rx="96" ry="28" fill="#7cc66a"/>
+    <!-- 야자수 -->
+    <path d="M222 280 C226 240 236 205 254 178" stroke="#9b6a3c" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <g fill="#2f8a52">
+      <path d="M254 178 C220 160 190 170 172 196 C200 182 228 182 254 178Z"/>
+      <path d="M254 178 C280 150 318 152 336 176 C306 168 280 170 254 178Z"/>
+      <path d="M254 178 C246 140 222 124 196 126 C222 140 240 156 254 178Z"/>
+      <path d="M254 178 C276 146 300 136 324 140 C296 150 274 162 254 178Z"/>
+      <path d="M254 178 C272 196 280 220 276 244 C266 220 260 200 254 178Z"/>
+    </g>
+    <circle cx="248" cy="186" r="8" fill="#8a5a2b"/><circle cx="262" cy="188" r="8" fill="#8a5a2b"/>
+  </g>
+  <!-- 돋보기 테와 손잡이 -->
+  <line x1="342" y1="346" x2="440" y2="444" stroke="#7a4b24" stroke-width="44" stroke-linecap="round"/>
+  <line x1="342" y1="346" x2="440" y2="444" stroke="#9b6a3c" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="232" cy="236" r="150" fill="none" stroke="#fffdf6" stroke-width="26"/>
+  <circle cx="232" cy="236" r="163" fill="none" stroke="#2c7a52" stroke-width="4" opacity=".5"/>
+  <path d="M140 170 A110 110 0 0 1 200 122" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg>

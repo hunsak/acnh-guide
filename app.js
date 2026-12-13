@@ -301,4 +301,9 @@
   renderQuick();
   renderMonthly();
   route();
+
+  // 웹앱(홈 화면 추가) & 오프라인 지원
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();

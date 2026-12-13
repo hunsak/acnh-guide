@@ -39,10 +39,12 @@ code { background: var(--green-soft); padding: 0 .3em; border-radius: 4px; }
   position: sticky; top: 0; z-index: 10;
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
   padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
   background: var(--green); color: #fff;
   box-shadow: 0 2px 8px rgba(0,0,0,.12);
 }
-.brand { color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap; }
+.brand { color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.brand img { border-radius: 7px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
 .searchbox { position: relative; flex: 1; min-width: 220px; }
 .searchbox input {
   width: 100%; font-size: 16px; padding: 10px 40px 10px 14px;
