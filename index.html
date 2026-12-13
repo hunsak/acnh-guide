@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모동숲 검색 공략집</title>
+<meta name="description" content="모여봐요 동물의숲 진행 단계별 공략과 빠른 검색">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" data-home>🍃 모동숲 검색 공략집</a>
+  <div class="searchbox">
+    <input id="q" type="search" autocomplete="off" placeholder="궁금한 걸 검색하세요 (예: 무 주식, 타란툴라, ㅅㄷㄹ, 다리)" aria-label="공략 검색">
+    <kbd class="hint">/</kbd>
+  </div>
+</header>
+
+<nav class="cats" id="cats" aria-label="분류"></nav>
+
+<main id="main">
+  <section id="home">
+    <div class="hero">
+      <h1>지금 뭘 해야 하지? 🤔</h1>
+      <p>상단 검색창에 단어 몇 글자나 초성(예: <code>ㄴㄱㅁㅇ</code>)만 입력해도 바로 찾아줍니다. 체크한 진행 상황은 이 기기에 저장돼요.</p>
+      <div class="chips" id="quick"></div>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>🗺️ 진행 체크리스트</h2>
+        <p class="muted">대출 상환과 집 업그레이드를 마쳤다면 지금쯤 이 근처예요. 항목을 누르면 해당 공략으로 이동합니다.</p>
+        <ol id="checklist" class="checklist"></ol>
+        <div class="progress"><div id="bar"></div></div>
+        <p class="muted small" id="progressText"></p>
+      </section>
+      <section class="card">
+        <h2>📅 이번 달 놓치면 안 되는 것</h2>
+        <div id="monthly"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>☀️ 매일 루틴 (10~15분)</h2>
+      <ul id="daily" class="checklist daily"></ul>
+      <p class="muted small">매일 오전 5시에 초기화됩니다.</p>
+    </section>
+  </section>
+
+  <section id="results" hidden>
+    <p class="muted" id="resultInfo"></p>
+    <div id="list" class="list"></div>
+  </section>
+
+  <article id="article" class="card article" hidden></article>
+</main>
+
+<footer class="foot">
+  <p>팬이 만든 비공식 공략입니다. 게임 버전 2.0 + 유료 DLC(해피 홈 파라다이스) 기준, 시기·시간은 <b>북반구</b> 기준이에요.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
