@@ -20,4 +20,4 @@
 ## 사이트 보기
 Settings → Pages → Branch `main` / `(root)` 를 켜면 `https://hunsak.github.io/acnh-guide/` 에서 볼 수 있어요.
 
-> 팬이 만든 비공식 공략입니다. 시기·시간은 북반구 기준.
+> 팬이 만든 비공식 공략입니다. Nintendo Switch 2 Edition · 버전 3.0 기준, 시기·시간은 북반구 기준.
