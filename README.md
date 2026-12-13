@@ -7,6 +7,8 @@
 - **진행 체크리스트**: 대출 상환 → 박물관 → 너굴 상점 → 섬 평가 3성 → K.K. 콘서트 … (진행 상황은 기기에 저장)
 - **매일 루틴 체크**: 게임처럼 오전 5시에 초기화
 - **이번 달 이벤트**: 접속한 달에 맞춰 놓치면 안 되는 것 표시
+- **주민 도감**: 413명 — 종·성격·생일·말버릇, 오늘 생일 표시
+- **생물 도감**: 물고기·곤충·해산물 200종 — 이번 달·지금 시각·막차 필터, 잡은 생물 체크
 - 분류별 보기, 모바일·다크 모드 지원, 홈 화면 앱 설치·오프라인 지원
 
 ## 📱 앱처럼 쓰기 (홈 화면에 추가)
@@ -22,6 +24,9 @@
 { id: "new-topic", cat: "system", title: "제목", summary: "한 줄 요약",
   tags: ["검색어", "다른 이름"], body: `<ul><li>내용</li></ul>` }
 ```
+
+## 데이터
+주민·생물 목록(`villagers.js`, `critters.js`)은 npm 패키지 [animal-crossing](https://www.npmjs.com/package/animal-crossing) (MIT)의 데이터로 `tools/build_data.py`가 만듭니다.
 
 ## 사이트 보기
 Settings → Pages → Branch `main` / `(root)` 를 켜면 `https://hunsak.github.io/acnh-guide/` 에서 볼 수 있어요.

@@ -130,3 +130,29 @@ th { background: var(--bg); }
 .month-item { padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .month-item b { color: var(--green); }
 @media (hover: none), (max-width: 600px) { .hint { display: none; } .searchbox input { padding-right: 14px; } }
+
+/* 도감 */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.filters select, .finput {
+  font-size: 15px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.finput { flex: 1; min-width: 180px; }
+.filters.checks label { font-size: .9rem; display: inline-flex; gap: 5px; align-items: center; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.vcard { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card); }
+.vcard .small { margin-top: 3px; }
+.gender { float: right; font-weight: 700; }
+.gender.m { color: var(--blue); } .gender.f { color: #e07a9b; }
+.clist { display: grid; gap: 6px; }
+.crow {
+  display: flex; gap: 10px; align-items: center; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--card);
+}
+.crow input { width: 18px; height: 18px; accent-color: var(--green); flex: none; }
+.crow.got { opacity: .55; }
+.cmain { flex: 1; min-width: 0; }
+.cprice { text-align: right; white-space: nowrap; }
+.tag.new { background: #dcecfb; color: #2b6fa8; }
+.tag.warnTag { background: #fde3cf; color: #a4511b; }
+h3.section { margin: 14px 0 8px; font-size: 1rem; }

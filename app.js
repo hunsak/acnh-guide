@@ -121,7 +121,12 @@
     els.info.textContent = res.length
       ? `"${query}" 검색 결과 ${res.length}건`
       : `"${query}"에 대한 결과가 없어요. 다른 단어나 초성(예: ㅁㅈㅅ)으로 검색해 보세요.`;
-    els.list.innerHTML = res.map((r) => itemHtml(r.d.g, tokens, r.d.text)).join("");
+    const extra = window.Widgets ? Widgets.searchExtra(query) : { html: "", count: 0 };
+    els.info.textContent = res.length + extra.count
+      ? `"${query}" 검색 결과: 공략 ${res.length}건${extra.count ? ` · 주민/생물 ${extra.count}건` : ""}`
+      : `"${query}"에 대한 결과가 없어요. 다른 단어나 초성(예: ㅁㅈㅅ)으로 검색해 보세요.`;
+    els.list.innerHTML = extra.html + (res.length && extra.count ? `<h3 class="section">📖 공략 ${res.length}건</h3>` : "") +
+      res.map((r) => itemHtml(r.d.g, tokens, r.d.text)).join("");
     show("results");
   }
 
@@ -132,7 +137,9 @@
     show("results");
   }
 
-  function renderArticle(id, query) {
+  function renderArticle(path, query) {
+    const [id, ...rest] = path.split("/");
+    const arg = rest.join("/");
     const g = GUIDE.find((x) => x.id === id);
     if (!g) return route("");
     const related = GUIDE.filter((x) => x.cat === g.cat && x.id !== g.id).slice(0, 6);
@@ -145,7 +152,9 @@
       <div class="related"><b>같은 분류의 글</b><br>
         ${related.map((r) => `<a href="#/${r.id}">${esc(r.title)}</a>`).join("")}
       </div>`;
-    if (query) markInArticle(els.article.querySelector(".body"), query);
+    const widget = els.article.querySelector("[data-widget]");
+    if (widget && window.Widgets) Widgets[widget.dataset.widget](widget, arg);
+    else if (query) markInArticle(els.article.querySelector(".body"), query);
     show("article");
     window.scrollTo(0, 0);
   }
@@ -213,6 +222,7 @@
     $("#monthly").innerHTML =
       `<p><b>${m}월</b></p>` + MONTHLY[m].map((e) => `<div class="month-item">${esc(e)}</div>`).join("") +
       `<p class="muted small" style="margin-top:12px">다음 달(${next}월) 미리보기: ${esc(MONTHLY[next][0])} …</p>` +
+      (window.Widgets ? Widgets.monthlyExtra(m) : "") +
       `<p><a href="#/events">연간 이벤트 달력 보기 →</a></p>`;
   }
 

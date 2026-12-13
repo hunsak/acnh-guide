@@ -16,7 +16,7 @@ const CATEGORIES = [
   { id: "system", name: "⚙️ 시스템·팁" },
 ];
 
-const QUICK = ["다음에 할 일", "스위치2 에디션", "리조트 호텔", "무 주식", "섬 평가 3성", "다리 언덕", "비싼 물고기", "타란툴라", "주민 이사", "금 도구", "꽃 교배", "브루스터 카페", "12월"];
+const QUICK = ["다음에 할 일", "이번 달 생물", "주민 도감", "스위치2 에디션", "리조트 호텔", "무 주식", "섬 평가 3성", "다리 언덕", "비싼 물고기", "타란툴라", "주민 이사", "금 도구", "꽃 교배", "브루스터 카페", "12월"];
 
 /* 진행 체크리스트: 대략적인 순서 */
 const CHECKLIST = [
@@ -63,11 +63,11 @@ const MONTHLY = {
   5: ["5월 1~7일 메이데이 미로 (부옥의 미로)", "5월 18~31일 국제 박물관의 날 스탬프 랠리", "5~6월 대나무죽순·은방울꽃 시즌"],
   6: ["6월 한 달 웨딩 시즌 (파니엘의 섬 촬영 도우미, 하트 크리스털)", "6월 넷째 주 토요일 곤충채집대회"],
   7: ["7월 둘째 주 토요일 낚시대회", "7월 넷째 주 토요일 곤충채집대회", "7~8월 황금사슴벌레·장수풍뎅이(야자나무, 저녁~아침)", "7~8월 소라 등 바다 해산물 풍부"],
-  8: ["8월 매주 일요일 19시~24시 불꽃놀이", "8월 넷째 주 토요일 곤충채집대회", "상어류(백상아리·톱상어·고래상어) 6~9월"],
+  8: ["8월 매주 일요일 19시~24시 불꽃놀이", "8월 넷째 주 토요일 곤충채집대회", "상어류(상어·톱상어·고래상어) 6~9월"],
   9: ["9월 넷째 주 토요일 곤충채집대회", "도도(만새기) 6~9월 강"],
   10: ["10월 둘째 주 토요일 낚시대회", "10월 31일 할로윈 (사탕 준비!)", "10월 한 달 호박 재배 & 할로윈 아이템"],
-  11: ["11월 한 달 버섯 시즌 (버섯 DIY)", "11월 16~25일 단풍잎 시즌", "11월 넷째 주 목요일 수확제(추수감사절) — 재료를 칠면조 셰프에게"],
-  12: ["12월 11일~2월 24일 눈송이·눈사람 (큰 눈송이는 눈사람에게서)", "12월 15일~1월 6일 오너먼트 (침엽수 흔들기)", "12월 24일 토이 데이 — 주민 선물 준비", "12월 31일 새해 카운트다운", "타란툴라(11~4월 밤)·투라치·실러캔스 시즌"],
+  11: ["11월 한 달 버섯 시즌 (버섯 DIY)", "11월 16~25일 단풍잎 시즌", "11월 넷째 주 목요일 수확제(추수감사절) — 재료를 칠면조 프랭클린에게"],
+  12: ["12월 11일~2월 24일 눈송이·눈사람 (큰 눈송이는 눈사람에게서)", "12월 15일~1월 6일 오너먼트 (침엽수 흔들기)", "12월 24일 토이 데이 — 주민 선물 준비", "12월 31일 새해 카운트다운", "타란툴라(11~4월 밤)·산갈치·실러캔스 시즌"],
 };
 
 const GUIDE = [
@@ -213,13 +213,13 @@ const GUIDE = [
   cat: "progress",
   title: "에이블 시스터즈 (옷가게) 열기",
   summary: "고순이 방문 → 옷가게 개점, 마이디자인",
-  tags: ["옷가게", "에이블", "고순이", "고숙이", "able sisters", "mabel", "sable", "마이디자인", "옷"],
+  tags: ["옷가게", "에이블", "고순이", "고옥이", "able sisters", "mabel", "sable", "마이디자인", "옷"],
   body: `
 <ul>
   <li><b>너굴 상점이 열린 후</b> 고순이(Mabel)가 광장에 옷 노점을 열고 찾아옵니다.</li>
   <li>고순이가 몇 번 방문하는 동안 옷을 사 주면, 이후 섬에 <b>에이블 시스터즈</b> 건물을 짓겠다고 해요.</li>
   <li>가게가 열리면 옷·액세서리가 매일 바뀌고, 탈의실에서 입어 볼 수 있어요.</li>
-  <li><b>고숙이(Sable)</b>에게 매일 말을 걸면 10일째 즈음 친해져 마이디자인 패턴을 선물받아요.</li>
+  <li><b>고옥이(Sable)</b>에게 매일 말을 걸면 10일째 즈음 친해져 마이디자인 패턴을 선물받아요.</li>
 </ul>`
 },
 {
@@ -332,7 +332,7 @@ const GUIDE = [
   <li><b>돈바위</b>: 매일 바위 중 하나는 두드리면 벨이 나와요. <a href="#/money-rock">돈바위 팁</a></li>
   <li><b>반짝이는 땅</b>: 매일 1곳, 파면 1,000벨. 그 자리에 벨을 묻으면 <a href="#/money-tree">돈나무</a>.</li>
   <li><b>다른 과일</b>: 내 섬 특산물이 아닌 과일은 500벨(특산물은 100벨). 무인도에서 가져와 심어 두면 꾸준한 수입.</li>
-  <li><b>고가 생물</b>: 타란툴라·투라치·실러캔스·상어류. <a href="#/expensive-creatures">비싼 생물 표</a></li>
+  <li><b>고가 생물</b>: 타란툴라·산갈치·실러캔스·상어류. <a href="#/expensive-creatures">비싼 생물 표</a></li>
 </ul>
 <h3>중반 이후</h3>
 <ul>
@@ -461,29 +461,39 @@ const GUIDE = [
   id: "expensive-creatures",
   cat: "collect",
   title: "비싼 물고기·곤충 표 (북반구)",
-  summary: "실러캔스, 투라치, 상어, 타란툴라 등 고가 생물의 시기와 장소",
-  tags: ["비싼 물고기", "비싼 곤충", "고가", "실러캔스", "투라치", "타란툴라", "전갈", "상어", "백상아리", "고래상어", "철갑상어", "청새치", "참치", "황금사슴벌레", "보라주둥이", "도도", "황금송어", "꼬리지느러미", "coelacanth", "oarfish", "tarantula", "shark", "barreleye"],
+  summary: "실러캔스, 산갈치, 상어, 타란툴라 등 고가 생물의 시기와 장소",
+  tags: ["비싼 물고기", "비싼 곤충", "고가", "실러캔스", "산갈치", "타란툴라", "전갈", "상어", "상어", "고래상어", "철갑상어", "청새치", "참치", "황금사슴벌레", "보라주둥이", "도도", "금송어", "꼬리지느러미", "coelacanth", "oarfish", "tarantula", "shark", "barreleye"],
   body: `
 <div class="table-wrap"><table>
 <tr><th>생물</th><th>가격</th><th>장소</th><th>시기 / 시간</th></tr>
-<tr><td>실러캔스 <span class="muted small">Coelacanth</span></td><td>15,000</td><td>바다 (비 올 때)</td><td>연중, 비·눈 오는 날</td></tr>
-<tr><td>통안어(배럴아이) <span class="muted small">Barreleye</span></td><td>15,000</td><td>바다</td><td>연중 21시~4시</td></tr>
-<tr><td>황금송어 <span class="muted small">Golden trout</span></td><td>15,000</td><td>절벽 위 강</td><td>3~5월, 9~11월 16시~9시</td></tr>
-<tr><td>일본연어(스트링피시) <span class="muted small">Stringfish</span></td><td>15,000</td><td>절벽 위 강</td><td>12~3월 16시~9시</td></tr>
-<tr><td>만새기(도라도) <span class="muted small">Dorado</span></td><td>15,000</td><td>강</td><td>6~9월 4시~21시</td></tr>
-<tr><td>백상아리 <span class="muted small">Great white shark</span></td><td>15,000</td><td>바다</td><td>6~9월 16시~9시</td></tr>
-<tr><td>고래상어 <span class="muted small">Whale shark</span></td><td>13,000</td><td>바다</td><td>6~9월 하루 종일</td></tr>
-<tr><td>톱상어 <span class="muted small">Saw shark</span></td><td>12,000</td><td>바다</td><td>6~9월 16시~9시</td></tr>
-<tr><td>철갑상어 <span class="muted small">Sturgeon</span></td><td>10,000</td><td>강 하구</td><td>9~3월 하루 종일</td></tr>
-<tr><td>청새치 <span class="muted small">Blue marlin</span></td><td>10,000</td><td>부두(선착장)</td><td>7~9월, 11~4월</td></tr>
-<tr><td>투라치 <span class="muted small">Oarfish</span></td><td>9,000</td><td>바다</td><td>12~5월 하루 종일</td></tr>
-<tr><td>참다랑어(참치) <span class="muted small">Tuna</span></td><td>7,000</td><td>부두</td><td>11~4월</td></tr>
-<tr><td>타란툴라 <span class="muted small">Tarantula</span></td><td>8,000</td><td>땅 위 (밤)</td><td>11~4월 19시~4시</td></tr>
-<tr><td>전갈 <span class="muted small">Scorpion</span></td><td>8,000</td><td>땅 위 (밤)</td><td>5~10월 19시~4시</td></tr>
-<tr><td>황금사슴벌레 <span class="muted small">Golden stag</span></td><td>12,000</td><td>나무</td><td>7~8월 17시~8시</td></tr>
-<tr><td>장수풍뎅이(헤라클레스) <span class="muted small">Horned hercules</span></td><td>12,000</td><td>야자나무</td><td>7~8월 17시~8시</td></tr>
+<tr><td>데메니기스 <span class="muted small">barreleye</span></td><td>15,000</td><td>바다</td><td>연중 · 21시~4시</td></tr>
+<tr><td>실러캔스 <span class="muted small">coelacanth</span></td><td>15,000</td><td>바다 (비·눈 오는 날)</td><td>연중 · 하루 종일</td></tr>
+<tr><td>도라도 <span class="muted small">dorado</span></td><td>15,000</td><td>강</td><td>6~9월 · 4시~21시</td></tr>
+<tr><td>금송어 <span class="muted small">golden trout</span></td><td>15,000</td><td>강 (절벽 위)</td><td>3~5월, 9~11월 · 16시~9시</td></tr>
+<tr><td>상어 <span class="muted small">great white shark</span></td><td>15,000</td><td>바다</td><td>6~9월 · 16시~9시</td></tr>
+<tr><td>일본연어 <span class="muted small">stringfish</span></td><td>15,000</td><td>강 (절벽 위)</td><td>12~3월 · 16시~9시</td></tr>
+<tr><td>고래상어 <span class="muted small">whale shark</span></td><td>13,000</td><td>바다</td><td>6~9월 · 하루 종일</td></tr>
+<tr><td>기라파톱사슴벌레 <span class="muted small">giraffe stag</span></td><td>12,000</td><td>야자나무</td><td>7~8월 · 17시~8시</td></tr>
+<tr><td>황금사슴벌레 <span class="muted small">golden stag</span></td><td>12,000</td><td>야자나무</td><td>7~8월 · 17시~8시</td></tr>
+<tr><td>헤라클레스장수풍뎅이 <span class="muted small">horned hercules</span></td><td>12,000</td><td>야자나무</td><td>7~8월 · 17시~8시</td></tr>
+<tr><td>톱상어 <span class="muted small">saw shark</span></td><td>12,000</td><td>바다</td><td>6~9월 · 16시~9시</td></tr>
+<tr><td>왕사슴벌레 <span class="muted small">giant stag</span></td><td>10,000</td><td>나무</td><td>7~8월 · 23시~8시</td></tr>
+<tr><td>보석풍뎅이 <span class="muted small">scarab beetle</span></td><td>10,000</td><td>나무</td><td>7~8월 · 23시~8시</td></tr>
+<tr><td>나폴레옹피시 <span class="muted small">Napoleonfish</span></td><td>10,000</td><td>바다</td><td>7~8월 · 4시~21시</td></tr>
+<tr><td>피라루쿠 <span class="muted small">arapaima</span></td><td>10,000</td><td>강</td><td>6~9월 · 16시~9시</td></tr>
+<tr><td>아로와나 <span class="muted small">arowana</span></td><td>10,000</td><td>강</td><td>6~9월 · 16시~9시</td></tr>
+<tr><td>청새치 <span class="muted small">blue marlin</span></td><td>10,000</td><td>부두</td><td>7~9월, 11~4월 · 하루 종일</td></tr>
+<tr><td>철갑상어 <span class="muted small">sturgeon</span></td><td>10,000</td><td>강 (하구)</td><td>9~3월 · 하루 종일</td></tr>
+<tr><td>산갈치 <span class="muted small">oarfish</span></td><td>9,000</td><td>바다</td><td>12~5월 · 하루 종일</td></tr>
+<tr><td>엘라푸스가위사슴벌레 <span class="muted small">cyclommatus stag</span></td><td>8,000</td><td>야자나무</td><td>7~8월 · 17시~8시</td></tr>
+<tr><td>골리앗왕꽃무지 <span class="muted small">goliath beetle</span></td><td>8,000</td><td>야자나무</td><td>6~9월 · 17시~8시</td></tr>
+<tr><td>코카서스장수풍뎅이 <span class="muted small">horned atlas</span></td><td>8,000</td><td>야자나무</td><td>7~8월 · 17시~8시</td></tr>
+<tr><td>코끼리장수풍뎅이 <span class="muted small">horned elephant</span></td><td>8,000</td><td>야자나무</td><td>7~8월 · 17시~8시</td></tr>
+<tr><td>전갈 <span class="muted small">scorpion</span></td><td>8,000</td><td>땅 위</td><td>5~10월 · 19시~4시</td></tr>
+<tr><td>타란툴라 <span class="muted small">tarantula</span></td><td>8,000</td><td>땅 위</td><td>11~4월 · 19시~4시</td></tr>
+<tr><td>귀상어 <span class="muted small">hammerhead shark</span></td><td>8,000</td><td>바다</td><td>6~9월 · 16시~9시</td></tr>
 </table></div>
-<p class="muted small">이름은 한국어판에서 다르게 표기될 수 있어요(영문명으로 검색해도 됩니다). 남반구는 시기가 6개월 어긋나요.</p>
+<p class="muted small">8,000벨 이상 물고기·곤충 (북반구). 저스틴·레온에게는 1.5배. 전체 목록과 남반구는 <a href="#/critters">생물 도감</a>에서 볼 수 있어요.</p>
 <div class="tip">💡 큰 물고기 그림자 + <b>등지느러미</b>가 보이면 상어류! 바다에서 물고기 미끼(조개를 파서 DIY)를 던지면 그림자가 빨리 생겨요.</div>`
 },
 {
@@ -671,7 +681,7 @@ const GUIDE = [
 <ul>
   <li>너굴 포트의 '너굴 마일 교환'에서 <b>요리 입문 레시피 세트</b>를 구입하면 요리 시작.</li>
   <li>요리는 <b>주방 가구</b>(키친·화로 등) 근처나 집에 주방이 있어야 가능.</li>
-  <li>작물 씨앗은 <b>너굴 상점</b>과 나무늘보 <b>레이지(Leif)</b>의 가게(방문 시·파니엘 섬 상점가)에서 판매.</li>
+  <li>작물 씨앗은 <b>너굴 상점</b>과 나무늘보 <b>늘봉(Leif)</b>의 가게(방문 시·파니엘 섬 상점가)에서 판매.</li>
   <li>작물: 토마토, 밀, 사탕수수, 감자, 당근, 호박. 물을 주면 빨리 자라요.</li>
   <li>요리 일부는 먹으면 <b>힘이 세져서</b> 나무를 뽑거나 바위를 깰 수 있어요(과일과 같음).</li>
 </ul>`
@@ -728,19 +738,43 @@ const GUIDE = [
 <p class="muted small">성격이 겹치지 않게 섞으면 주민 대화가 다양해지고, 아침 체조(2.0)·노래 등 반응도 다채로워져요.</p>`
 },
 
+{
+  id: "villagers",
+  cat: "villager",
+  title: "주민 도감 (413명 + 3.0 신규) — 성격·생일·말버릇",
+  summary: "이름·종·성격·생일 월로 찾기, 오늘 생일인 주민 표시",
+  tags: ["주민 도감", "주민 목록", "주민 검색", "생일", "주민 생일", "말버릇", "종", "동물 종류", "villager list", "birthday", "산리오"],
+  body: `
+<p class="muted small">이름(초성 가능)·종·성격·말버릇으로 찾을 수 있어요. 🎂 표시는 오늘 생일인 주민. 맨 위 통합 검색창에 주민 이름을 쳐도 바로 나와요.</p>
+<div data-widget="villagers"></div>
+<div class="tip">💡 <b>3.0 신규 주민 4명</b> — 젤다 시리즈의 <b>Tulin · Mineru</b>, 스플래툰 시리즈의 <b>Cece · Viche</b>. 일반 이사로는 오지 않고 <b>해당 amiibo</b>로만 초대할 수 있어요 (목록에는 아직 없음, 한국어 이름은 게임에서 확인).</div>
+<p class="muted small">데이터: npm 'animal-crossing' 패키지(MIT, 2.0 기준).</p>`
+},
+{
+  id: "critters",
+  cat: "collect",
+  title: "생물 도감 — 이번 달 잡히는 물고기·곤충·해산물",
+  summary: "월·시간·반구별 출현, 가격, 막차 생물, 잡은 생물 체크",
+  tags: ["생물 도감", "이번 달", "이번달 물고기", "이번달 곤충", "물고기 목록", "곤충 목록", "해산물 목록", "막차", "출현 시간", "그림자", "도감", "critterpedia", "체크리스트", "남반구"],
+  body: `
+<p class="muted small">기본은 <b>이번 달·북반구</b>. '이번 달까지' 표시가 붙은 생물은 다음 달에 사라지니 먼저 잡으세요. 체크한 생물은 이 기기에 저장돼요.</p>
+<div data-widget="critters"></div>
+<p class="muted small">데이터: npm 'animal-crossing' 패키지(MIT). 저스틴·레온 가격은 1.5배로 계산한 값이에요.</p>`
+},
+
 /* ───────── 방문객 ───────── */
 {
   id: "visitors",
   cat: "visitor",
   title: "특별 방문객 총정리",
   summary: "광장·해변에 오는 NPC들과 할 일",
-  tags: ["방문객", "늘봉", "레이지", "패트릭", "사하라", "해탈한", "유령", "고옥이", "NPC", "광장", "특별 주민", "visitors", "special characters", "누가 왔지"],
+  tags: ["방문객", "늘봉", "패트릭", "사하라", "해탈한", "깨빈", "유령", "고숙이", "고옥이", "베르리나", "펌킹", "루돌", "NPC", "광장", "특별 주민", "visitors", "special characters", "누가 왔지"],
   body: `
 <div class="table-wrap"><table>
 <tr><th>캐릭터</th><th>하는 일</th></tr>
 <tr><td>무파니 (Daisy Mae)</td><td>일요일 오전 무 판매 — <a href="#/turnips">무 주식</a></td></tr>
 <tr><td>부옥 (Celeste)</td><td>유성우 밤에 별자리 DIY 레시피 — <a href="#/celeste">부옥·별똥별</a></td></tr>
-<tr><td>레이지 (Leif)</td><td>꽃씨·관목 묘목 판매, 잡초를 비싸게 매입</td></tr>
+<tr><td>늘봉 (Leif)</td><td>꽃씨·관목 묘목 판매, 잡초를 비싸게 매입</td></tr>
 <tr><td>패트릭 (Kicks)</td><td>신발·가방 판매 (나중에 파니엘 섬 상점가 입점)</td></tr>
 <tr><td>여욱 (Redd)</td><td>미술품 판매 (가품 주의) — <a href="#/redd">여욱</a></td></tr>
 <tr><td>사하라 (Saharah)</td><td>러그·벽지·바닥 판매, 너굴 마일 대신 '사하라 티켓' 사용</td></tr>
@@ -748,9 +782,9 @@ const GUIDE = [
 <tr><td>레온 (Flick)</td><td>곤충 1.5배 매입</td></tr>
 <tr><td>죠니 (Gulliver)</td><td>해변에 쓰러져 있음 → 통신기 부품 5개 찾아주면 외국 기념품</td></tr>
 <tr><td>해적 죠니</td><td>해변에서 통신기 부품을 찾아주면 해적 아이템</td></tr>
-<tr><td>유령 (Wisp)</td><td>밤에 영혼 조각 5개 찾아주면 보상</td></tr>
+<tr><td>깨빈 (Wisp)</td><td>밤에 영혼 조각 5개 찾아주면 보상</td></tr>
 <tr><td>해탈한 (Pascal)</td><td>가리비를 주면 인어 시리즈 레시피 또는 진주</td></tr>
-<tr><td>고옥이 (Label)</td><td>패션 테마 과제 → 보상</td></tr>
+<tr><td>고숙이 (Label)</td><td>패션 테마 과제 → 보상</td></tr>
 <tr><td>갑돌 (Kapp'n)</td><td>2.0 이후 부두에서 보트 투어 — <a href="#/kappn">갑돌 보트 투어</a></td></tr>
 </table></div>
 <p class="muted small">한 날에 방문객 1명씩(+고정 일정의 무파니·K.K.)이 기본이에요. 광장과 해변을 한 바퀴 돌아보세요.</p>`
@@ -835,7 +869,7 @@ const GUIDE = [
   body: `
 <ul>
   <li>비행장에서 모리에게 말하거나 파니엘을 만나면 갈 수 있는 섬. 사진 스튜디오에서 주민 촬영.</li>
-  <li>2.0 이후 파니엘에게 <b>상점가 건설 기부(총 2,100,000벨)</b>를 하면 레이지·해탈한·고옥이·패트릭·사하라·여욱 등의 상설 매장이 생겨요.</li>
+  <li>2.0 이후 파니엘에게 <b>상점가 건설 기부(총 2,100,000벨)</b>를 하면 늘봉·해탈한·고숙이·패트릭·사하라·여욱 등의 상설 매장이 생겨요.</li>
   <li>여욱(미술품)이 상설 매장을 갖게 되면, 매일 미술품을 살 수 있어 미술관 채우기가 쉬워져요.</li>
 </ul>`
 },
@@ -885,23 +919,56 @@ const GUIDE = [
 {
   id: "resort-hotel",
   cat: "progress",
-  title: "리조트 호텔 (3.0) — 여는 법·호텔 티켓",
-  summary: "3성 섬 + K.K. 콘서트 이후 부두에 생기는 갑돌 가족의 호텔",
-  tags: ["호텔", "리조트 호텔", "resort hotel", "hotel", "갑돌", "kapp'n", "호텔 티켓", "hotel ticket", "객실", "기념품", "3.0", "스위치2"],
+  title: "리조트 호텔 (3.0) 완전 공략 — 객실 테마·호텔 티켓·VIP",
+  summary: "여는 조건, 객실 8개 테마 순서, 티켓 버는 법, 기념품점, amiibo 손님",
+  tags: ["호텔", "리조트 호텔", "resort hotel", "hotel", "갑돌", "갑순", "leilani", "귀녀", "grams", "kapp'n", "호텔 티켓", "hotel ticket", "객실", "객실 꾸미기", "테마", "VIP", "VIP 룸", "기념품", "기념품점", "기부함", "amiibo 손님", "3.0", "스위치2"],
   body: `
 <h3>여는 조건</h3>
 <ul>
-  <li><b>섬 평가 3성</b> 달성 + <b>K.K. 콘서트(엔딩)</b>를 본 상태. → <a href="#/island-rating">섬 평가 올리기</a></li>
-  <li>조건을 채우면 하루 이틀 뒤 <b>부두</b>에 호텔이 생겨요. 들어가서 갑돌의 가족과 대화하면 시작.</li>
+  <li><b>섬 평가 3성</b> + <b>K.K. 콘서트(엔딩)</b>를 본 뒤, 부두에 갑돌이 있는 상태.</li>
+  <li>조건을 채우면 하루 이틀 안에 <b>부두 끝</b>에 호텔이 생겨요. 들어가서 갑돌 가족과 대화하면 시작.</li>
 </ul>
-<h3>하는 일</h3>
+<h3>호텔 사람들</h3>
 <ul>
-  <li><b>객실 꾸미기</b>: 손님의 요청에 맞춰 호텔 객실을 디자인 (해피 홈 파라다이스와 비슷한 방식).</li>
-  <li><b>DIY 납품</b>: 갑돌이 요청하는 섬 특산 DIY 가구를 만들어 기부함에 넣기.</li>
-  <li>보상으로 <b>호텔 티켓</b>을 받아 호텔 기념품점·카탈로그에서 한정 가구·옷과 교환.</li>
-  <li>젤다·스플래툰 등 amiibo로 특별 손님을 초대할 수도 있어요.</li>
+  <li><b>갑순(Leilani)</b>: 객실 디자인을 맡기고 <b>호텔 티켓</b>으로 보수를 줘요.</li>
+  <li><b>귀녀(Grams)</b>: 로비의 <b>기념품점</b> 담당. 호텔 티켓으로 한정 가구·옷 교환.</li>
+  <li><b>갑돌(Kapp'n)</b>: 호텔 앞 <b>기부함</b>에 요청된 DIY 물건을 넣으면 손님에게 배달 → 호텔 평판 상승 + 티켓.</li>
 </ul>
-<div class="tip">💡 지금 단계라면 먼저 <b>3성 → K.K. 콘서트</b>를 목표로! 그동안 DIY 재료(목재·돌·철광석)를 넉넉히 모아 두면 호텔 납품이 수월해요.</div>`
+<h3>객실 테마 순서 (방마다 2개 중 선택)</h3>
+<ol>
+  <li>바닷가 (Seaside) — 첫 객실</li>
+  <li>일본식 (Japanese) / 모던 (Modern)</li>
+  <li>심플 (Simple) / 목장 (Ranch)</li>
+  <li>키즈 (Kiddie) / 드림 (Dreamy)</li>
+  <li>마천루 (Skyscraper) / 다이너 (Diner)</li>
+  <li>산장 (Lodge) / 레트로 일본 (Japanese-Retro)</li>
+  <li>고급 (Exquisite) / 겨울 (Frozen)</li>
+  <li>럭셔리 (Luxurious) / 앤티크 (Antique)</li>
+  <li>➜ 8개를 마치면 <b>VIP 룸</b> 해금</li>
+</ol>
+<p class="muted small">한국어판 테마 이름은 조금 다를 수 있어요. 괄호 안은 영문판 이름.</p>
+<h3>호텔 티켓 버는 법</h3>
+<ul>
+  <li><b>객실 디자인</b>: 갑순이 정한 <b>테마에 잘 맞출수록</b> 티켓을 많이 받아요. 가구가 최소 1개만 있어도 완료는 되지만, 테마에 맞는 가구를 많이 놓을수록 유리.</li>
+  <li><b>기부함 DIY 납품</b>: 요청 품목을 만들어 넣기. 매주 처음 몇 개는 보너스가 붙는다는 공략도 있어요.</li>
+  <li><b>VIP 룸</b>: 매일 다시 꾸밀 수 있어 꾸준한 티켓 수입원. 이웃(친구)을 VIP로 묵게 하면 추가 티켓.</li>
+  <li><b>길 잃은 손님</b>을 객실로 안내해도 티켓을 받아요.</li>
+  <li>호텔 티켓은 <b>벨로 살 수 없고</b>, 생물·과일을 팔아서도 얻을 수 없어요.</li>
+</ul>
+<div class="tip">💡 하루에 꾸밀 수 있는 객실 수가 정해져 있다는 공략이 많아요(하루 2개 정도). 매일 조금씩 진행하는 콘텐츠라고 생각하세요.</div>
+<h3>amiibo 손님</h3>
+<ul>
+  <li>프런트에서 amiibo를 읽혀 손님을 VIP 룸에 초대 → <b>VIP 룸 해금이 먼저</b> 필요.</li>
+  <li>너굴·여울 같은 특별 캐릭터 amiibo는 손님으로 부를 수 없어요.</li>
+  <li>젤다·스플래툰 amiibo로 컬래버 손님(그리고 3.0 신규 주민)을 만날 수 있어요. <a href="#/villagers">주민 도감</a></li>
+</ul>
+<h3>준비 팁</h3>
+<ul>
+  <li>테마별로 가구를 모아 두면 편해요. 너굴 상점·카탈로그·친구 섬에서 테마 가구를 미리 모으세요.</li>
+  <li>스위치2라면 <b>Joy-Con 2 마우스 조작</b>으로 객실 꾸미기가 훨씬 빨라요.</li>
+  <li>DIY 재료(목재·돌·철광석)를 넉넉히 수납해 두면 기부함 요청을 바로 처리할 수 있어요.</li>
+</ul>
+<p class="muted small">3.0 출시 후 공략 사이트들(GameSpot, VGC, Game8 등)을 바탕으로 정리. 티켓 액수·세부 조건은 게임에서 확인하세요.</p>`
 },
 {
   id: "slumber-island",
@@ -929,7 +996,7 @@ const GUIDE = [
 <tr><th>시기</th><th>이벤트</th></tr>
 <tr><td>1·4·7·10월 둘째 주 토요일</td><td>낚시대회 (저스틴)</td></tr>
 <tr><td>6~9월 넷째 주 토요일</td><td>곤충채집대회 (레온)</td></tr>
-<tr><td>2월 (매년 변동)</td><td>카니발 — 공작 깃털을 공작 캐릭터(Pavé)에게</td></tr>
+<tr><td>2월 (매년 변동)</td><td>카니발 — 공작 깃털을 베르리나(Pavé)에게</td></tr>
 <tr><td>3~4월 (매년 변동)</td><td>이스터(토끼의 날) — 알 모으기</td></tr>
 <tr><td>4월 1~10일</td><td>벚꽃 시즌</td></tr>
 <tr><td>5월 1~7일</td><td>메이데이 미로</td></tr>
@@ -937,7 +1004,7 @@ const GUIDE = [
 <tr><td>6월</td><td>웨딩 시즌</td></tr>
 <tr><td>8월 일요일 밤</td><td>불꽃놀이</td></tr>
 <tr><td>10월 31일</td><td>할로윈 — 사탕·막대사탕</td></tr>
-<tr><td>11월 넷째 주 목요일</td><td>수확제 — 요리 재료 전달</td></tr>
+<tr><td>11월 넷째 주 목요일</td><td>수확제 — 프랭클린에게 요리 재료 전달</td></tr>
 <tr><td>12월 24일</td><td>토이 데이 — 주민에게 선물</td></tr>
 <tr><td>12월 31일</td><td>새해 카운트다운</td></tr>
 </table></div>
@@ -954,10 +1021,10 @@ const GUIDE = [
   <li><b>눈송이 (12/11~2/24)</b>: 하늘을 떠다니는 눈송이를 잡아 눈송이 DIY. 큰 눈송이는 <b>완벽한 눈사람</b>을 만들면 매일 받음.</li>
   <li><b>눈사람 만들기</b>: 눈덩이 2개를 굴려 큰 것(몸) 위에 작은 것(머리)을 붙여요. 몸과 머리 비율이 맞아야 '완벽'.</li>
   <li><b>오너먼트 (12/15~1/6)</b>: 나무(특히 침엽수)를 흔들면 빨강·파랑·금색 오너먼트가 떨어져요 → 장식 DIY 재료.</li>
-  <li><b>토이 데이 (12/24)</b>: 산타 차림의 순록 캐릭터가 광장에. 주민이 원하는 선물을 포장해 전해 주면 보상. 이전 며칠 동안 너굴 상점에 장난감이 많이 나와요.</li>
+  <li><b>토이 데이 (12/24)</b>: 순록 <b>루돌(Jingle)</b>이 광장에. 주민이 원하는 선물을 포장해 전해 주면 보상. 이전 며칠 동안 너굴 상점에 장난감이 많이 나와요.</li>
   <li><b>12/31 카운트다운</b>: 광장에서 파티, 자정에 새해 불꽃.</li>
 </ul>
-<div class="tip">💡 겨울 고가 생물: 타란툴라(밤), 투라치, 실러캔스(눈/비), 일본연어(절벽 위 강), 철갑상어(하구), 참치·청새치(부두).</div>`
+<div class="tip">💡 겨울 고가 생물: 타란툴라(밤), 산갈치, 실러캔스(눈/비), 일본연어(절벽 위 강), 철갑상어(하구), 다랑어·청새치(부두).</div>`
 },
 {
   id: "halloween",
@@ -968,7 +1035,7 @@ const GUIDE = [
   body: `
 <ul>
   <li>10월 한 달 동안 너굴 상점에서 <b>사탕</b>과 호박 씨앗 판매. 호박으로 할로윈 DIY.</li>
-  <li>31일 밤 광장에 호박 머리 <b>잭(Jack)</b>이 등장. 분장한 주민에게 사탕을 주면 보상, 안 주면 장난.</li>
+  <li>31일 밤 광장에 호박 머리 <b>펌킹(Jack)</b>이 등장. 분장한 주민에게 사탕을 주면 보상, 안 주면 장난.</li>
   <li>사탕을 넉넉히(20개+) 준비하세요.</li>
 </ul>`
 },
@@ -1056,7 +1123,7 @@ const GUIDE = [
   tags: ["잡초", "weeds", "바퀴벌레", "쓰레기", "깡통", "장화", "타이어", "청소"],
   body: `
 <ul>
-  <li>잡초는 Y로 뽑기. 집 밖에 많으면 섬 평가 감점. 레이지(Leif)가 오는 날 판매하면 2배 가격!</li>
+  <li>잡초는 Y로 뽑기. 집 밖에 많으면 섬 평가 감점. 늘봉(Leif)이 오는 날 판매하면 2배 가격!</li>
   <li>낚시로 건진 깡통·장화·낡은 타이어는 DIY 재료(쓰레기 화분 등) 또는 너굴 상점 쓰레기통에 버리기 (100벨).</li>
   <li>오래 접속하지 않으면 집에 <b>바퀴벌레</b>가 생겨요 — 밟아서 잡으면 사라짐.</li>
 </ul>`

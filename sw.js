@@ -1,6 +1,6 @@
 /* 오프라인 지원: 먼저 캐시로 바로 보여 주고, 뒤에서 새 버전을 받아 둡니다. */
-const CACHE = "acnh-guide-v1";
-const FILES = ["./", "index.html", "style.css", "data.js", "app.js", "manifest.webmanifest",
+const CACHE = "acnh-guide-v2";
+const FILES = ["./", "index.html", "style.css", "data.js", "villagers.js", "critters.js", "encyclopedia.js", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", (e) => {
