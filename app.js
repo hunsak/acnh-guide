@@ -123,7 +123,7 @@
       : `"${query}"에 대한 결과가 없어요. 다른 단어나 초성(예: ㅁㅈㅅ)으로 검색해 보세요.`;
     const extra = window.Widgets ? Widgets.searchExtra(query) : { html: "", count: 0 };
     els.info.textContent = res.length + extra.count
-      ? `"${query}" 검색 결과: 공략 ${res.length}건${extra.count ? ` · 주민/생물 ${extra.count}건` : ""}`
+      ? `"${query}" 검색 결과: 공략 ${res.length}건${extra.count ? ` · 도감 ${extra.count}건` : ""}`
       : `"${query}"에 대한 결과가 없어요. 다른 단어나 초성(예: ㅁㅈㅅ)으로 검색해 보세요.`;
     els.list.innerHTML = extra.html + (res.length && extra.count ? `<h3 class="section">📖 공략 ${res.length}건</h3>` : "") +
       res.map((r) => itemHtml(r.d.g, tokens, r.d.text)).join("");
@@ -143,8 +143,12 @@
     const g = GUIDE.find((x) => x.id === id);
     if (!g) return route("");
     const related = GUIDE.filter((x) => x.cat === g.cat && x.id !== g.id).slice(0, 6);
+    const recent = store.get("acnh-recent", []).filter((x) => x !== g.id);
+    store.set("acnh-recent", [g.id, ...recent].slice(0, 8));
+    const fav = store.get("acnh-fav", []).includes(g.id);
     els.article.innerHTML = `
-      <button class="back" data-back>← 뒤로</button>
+      <div class="arttop"><button class="back" data-back>← 뒤로</button>
+        <button class="favbtn ${fav ? "on" : ""}" data-fav="${g.id}" aria-pressed="${fav}">${fav ? "★ 즐겨찾기됨" : "☆ 즐겨찾기"}</button></div>
       <p><span class="tag">${catName[g.cat]}</span></p>
       <h1>${esc(g.title)}</h1>
       <p class="muted">${esc(g.summary)}</p>
@@ -184,16 +188,27 @@
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
 
+  // 진행 체크는 항목 id로 저장 — 중간에 새 단계가 들어가도 기존 체크가 밀리지 않음
+  function progressDone() {
+    const old = store.get("acnh-progress", null);
+    if (Array.isArray(old)) {   // 예전(순서 번호) 저장을 한 번만 옮김
+      store.set("acnh-steps", old.map((i) => CHECKLIST[i] && CHECKLIST[i].id).filter(Boolean));
+      localStorage.removeItem("acnh-progress");
+    }
+    return new Set(store.get("acnh-steps", []));
+  }
+
   function renderChecklist() {
-    const done = store.get("acnh-progress", []);
-    $("#checklist").innerHTML = CHECKLIST.map((c, i) => `
-      <li class="${done.includes(i) ? "done" : ""}">
-        <input type="checkbox" data-step="${i}" ${done.includes(i) ? "checked" : ""} aria-label="${esc(c.text)}">
+    const done = progressDone();
+    $("#checklist").innerHTML = CHECKLIST.map((c) => `
+      <li class="${done.has(c.id) ? "done" : ""}">
+        <input type="checkbox" data-step="${c.id}" ${done.has(c.id) ? "checked" : ""} aria-label="${esc(c.text)}">
         <span><a href="#/${c.link}">${esc(c.text)}</a></span>
       </li>`).join("");
-    const pct = Math.round((done.length / CHECKLIST.length) * 100);
+    const count = CHECKLIST.filter((c) => done.has(c.id)).length;
+    const pct = Math.round((count / CHECKLIST.length) * 100);
     $("#bar").style.width = pct + "%";
-    const next = CHECKLIST.findIndex((_, i) => !done.includes(i));
+    const next = CHECKLIST.findIndex((c) => !done.has(c.id));
     $("#progressText").innerHTML = next < 0
       ? `🎉 모두 완료! (${pct}%)`
       : `${pct}% 완료 · 다음 목표: <a href="#/${CHECKLIST[next].link}">${esc(CHECKLIST[next].text)}</a>`;
@@ -226,6 +241,16 @@
       `<p><a href="#/events">연간 이벤트 달력 보기 →</a></p>`;
   }
 
+  function renderShortcuts() {
+    const byId = (id) => GUIDE.find((g) => g.id === id);
+    const fav = store.get("acnh-fav", []).map(byId).filter(Boolean);
+    const recent = store.get("acnh-recent", []).map(byId).filter(Boolean).slice(0, 5);
+    const links = (list) => list.map((g) => `<a class="chiplink" href="#/${g.id}">${esc(g.title.split(" — ")[0].split(" (")[0])}</a>`).join("");
+    $("#shortcuts").innerHTML =
+      `<div><b>⭐ 즐겨찾기</b> ${fav.length ? links(fav) : `<span class="muted small">글 위쪽의 ☆ 버튼으로 추가해요.</span>`}</div>` +
+      (recent.length ? `<div style="margin-top:8px"><b>🕘 최근 본 글</b> ${links(recent)}</div>` : "");
+  }
+
   function renderQuick() {
     $("#quick").innerHTML = QUICK.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("");
   }
@@ -249,7 +274,7 @@
     } else {
       currentCat = "all"; renderCats();
       lastQuery = ""; els.q.value = "";
-      renderChecklist(); renderDaily();
+      renderChecklist(); renderDaily(); renderShortcuts(); renderMonthly();
       show("home");
     }
   }
@@ -285,6 +310,14 @@
       location.hash = "q=" + encodeURIComponent(t.dataset.q);
     } else if (t.matches("[data-back]")) {
       history.length > 1 ? history.back() : (location.hash = "");
+    } else if (t.matches("[data-fav]")) {
+      const id = t.dataset.fav;
+      let fav = store.get("acnh-fav", []);
+      const on = !fav.includes(id);
+      fav = on ? [id, ...fav] : fav.filter((x) => x !== id);
+      store.set("acnh-fav", fav);
+      t.classList.toggle("on", on); t.setAttribute("aria-pressed", on);
+      t.textContent = on ? "★ 즐겨찾기됨" : "☆ 즐겨찾기";
     } else if (t.matches("[data-home]")) {
       e.preventDefault(); history.pushState(null, "", location.pathname); route();
     }
@@ -293,10 +326,9 @@
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.dataset.step !== undefined) {
-      const i = +t.dataset.step;
-      let done = store.get("acnh-progress", []);
-      done = t.checked ? [...new Set([...done, i])] : done.filter((x) => x !== i);
-      store.set("acnh-progress", done);
+      const done = progressDone();
+      t.checked ? done.add(t.dataset.step) : done.delete(t.dataset.step);
+      store.set("acnh-steps", [...done]);
       renderChecklist();
     } else if (t.dataset.daily !== undefined) {
       const i = +t.dataset.daily;
@@ -309,7 +341,6 @@
 
   window.addEventListener("hashchange", route);
   renderQuick();
-  renderMonthly();
   route();
 
   // 웹앱(홈 화면 추가) & 오프라인 지원

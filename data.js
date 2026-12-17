@@ -16,29 +16,29 @@ const CATEGORIES = [
   { id: "system", name: "⚙️ 시스템·팁" },
 ];
 
-const QUICK = ["다음에 할 일", "이번 달 생물", "주민 도감", "스위치2 에디션", "리조트 호텔", "무 주식", "섬 평가 3성", "다리 언덕", "비싼 물고기", "타란툴라", "주민 이사", "금 도구", "꽃 교배", "브루스터 카페", "12월"];
+const QUICK = ["다음에 할 일", "이번 달 생물", "레시피 검색", "무 가격 기록", "주민 도감", "스위치2 에디션", "리조트 호텔", "무 주식", "섬 평가 3성", "다리 언덕", "비싼 물고기", "타란툴라", "주민 이사", "금 도구", "꽃 교배", "브루스터 카페", "12월"];
 
 /* 진행 체크리스트: 대략적인 순서 */
 const CHECKLIST = [
-  { text: "텐트 대출(5,000 마일) 상환", link: "early-game" },
-  { text: "박물관 텐트 → 건물 (부엉에게 기증 15종 이상)", link: "museum" },
-  { text: "너굴 상점 건설 (목재 3종·철광석 각 30개)", link: "nooks-cranny" },
-  { text: "집 대출 상환 & 증축 시작", link: "house-loan" },
-  { text: "새 주민 집터 3곳 가구 준비", link: "new-residents" },
-  { text: "안내소 건물 업그레이드 → 여울 합류", link: "resident-services" },
-  { text: "에이블 시스터즈(옷가게) 개점", link: "able-sisters" },
-  { text: "캠핑장 설치 & 첫 캠핑객", link: "campsite" },
-  { text: "다리·언덕 건설", link: "bridges" },
-  { text: "섬 평가 3성 달성", link: "island-rating" },
-  { text: "K.K. 콘서트 (엔딩 크레딧)", link: "kk-concert" },
-  { text: "섬 크리에이터(지형 편집) 해금", link: "terraforming" },
-  { text: "리조트 호텔 오픈 & 객실 꾸미기 (3.0)", link: "resort-hotel" },
-  { text: "너굴 상점·에이블 시스터즈 리뉴얼", link: "shop-upgrade" },
-  { text: "카페 '비둘기 둥지' 오픈 (2.0)", link: "roost" },
-  { text: "파니엘의 섬 상점가 오픈 (2.0)", link: "harvs-island" },
-  { text: "섬 평가 5성 & 금 물뿌리개", link: "island-rating" },
-  { text: "집 최종 증축 (지하·2층) 완납", link: "house-loan" },
-  { text: "도감 완성 (물고기·곤충·해산물·화석·미술품)", link: "museum" },
+  { id: "tent", text: "텐트 대출(5,000 마일) 상환", link: "early-game" },
+  { id: "museum", text: "박물관 텐트 → 건물 (부엉에게 기증 15종 이상)", link: "museum" },
+  { id: "cranny", text: "너굴 상점 건설 (목재 3종·철광석 각 30개)", link: "nooks-cranny" },
+  { id: "house1", text: "집 대출 상환 & 증축 시작", link: "house-loan" },
+  { id: "plots", text: "새 주민 집터 3곳 가구 준비", link: "new-residents" },
+  { id: "services", text: "안내소 건물 업그레이드 → 여울 합류", link: "resident-services" },
+  { id: "able", text: "에이블 시스터즈(옷가게) 개점", link: "able-sisters" },
+  { id: "campsite", text: "캠핑장 설치 & 첫 캠핑객", link: "campsite" },
+  { id: "bridges", text: "다리·언덕 건설", link: "bridges" },
+  { id: "stars3", text: "섬 평가 3성 달성", link: "island-rating" },
+  { id: "kk", text: "K.K. 콘서트 (엔딩 크레딧)", link: "kk-concert" },
+  { id: "designer", text: "섬 크리에이터(지형 편집) 해금", link: "terraforming" },
+  { id: "hotel", text: "리조트 호텔 오픈 & 객실 꾸미기 (3.0)", link: "resort-hotel" },
+  { id: "shops", text: "너굴 상점·에이블 시스터즈 리뉴얼", link: "shop-upgrade" },
+  { id: "roost", text: "카페 '비둘기 둥지' 오픈 (2.0)", link: "roost" },
+  { id: "harv", text: "파니엘의 섬 상점가 오픈 (2.0)", link: "harvs-island" },
+  { id: "stars5", text: "섬 평가 5성 & 금 물뿌리개", link: "island-rating" },
+  { id: "house-final", text: "집 최종 증축 (지하·2층) 완납", link: "house-loan" },
+  { id: "critterpedia", text: "도감 완성 (물고기·곤충·해산물·화석·미술품)", link: "museum" },
 ];
 
 const DAILY = [
@@ -249,6 +249,19 @@ const GUIDE = [
   <li>설치 키트로 위치를 정한 뒤 대금을 기부(모금함)로 채우면 다음 날 완성. 종류에 따라 약 98,000~228,000벨.</li>
   <li>다리 <b>최대 8개</b>, 언덕 <b>최대 8개</b>. 철거·재배치도 너굴에게 신청 가능.</li>
 </ul>
+<h3>종류와 가격</h3>
+<div class="table-wrap"><table>
+<tr><th>다리</th><th>가격</th><th>언덕</th><th>가격</th></tr>
+<tr><td>통나무 다리</td><td>98,000</td><td>내추럴 슬로프</td><td>98,000</td></tr>
+<tr><td>출렁다리</td><td>129,800</td><td>파란 널빤지 슬로프</td><td>128,000</td></tr>
+<tr><td>돌 다리</td><td>168,000</td><td>하얀 널빤지 슬로프</td><td>128,000</td></tr>
+<tr><td>목제 다리</td><td>168,000</td><td>통나무 계단</td><td>168,000</td></tr>
+<tr><td>벽돌 다리</td><td>198,000</td><td>돌 계단</td><td>168,000</td></tr>
+<tr><td>철제 다리</td><td>228,000</td><td>벽돌 계단</td><td>198,000</td></tr>
+<tr><td>동양풍 다리</td><td>228,000</td><td>파란 철골 계단</td><td>228,000</td></tr>
+<tr><td>빨간 동양풍 다리</td><td>228,000</td><td>빨간 철골 계단</td><td>228,000</td></tr>
+</table></div>
+<p class="muted small">처음에는 통나무 다리·내추럴 슬로프 같은 기본형만 고를 수 있고, 섬이 발전하면 종류가 늘어나요.</p>
 <div class="tip">💡 주민들도 모금함에 기부해 주기 때문에 놓아두면 조금씩 채워져요.</div>`
 },
 {
@@ -286,7 +299,7 @@ const GUIDE = [
   <li>섬 평가 3성을 받은 다음 날, K.K.가 광장에서 첫 콘서트를 열어요 → <b>엔딩 크레딧</b>.</li>
   <li>그 다음 날 너굴에게서 <b>섬 크리에이터</b> 앱을 받아요. <a href="#/terraforming">섬 크리에이터</a></li>
   <li>이후 K.K.는 <b>매주 토요일 저녁</b> 광장에서 공연 — 그날 들은 노래 음반을 선물로 받아요.</li>
-  <li>공연에서 노래 제목을 직접 요청할 수도 있어요. 숨겨진 곡도 있으니 이것저것 시도해 보세요.</li>
+  <li>공연에서 노래 제목을 직접 요청할 수도 있어요. 정확한 한국어 제목은 <a href="#/kk-songs">K.K. 노래 목록</a>에서 찾아 체크해 보세요.</li>
 </ul>`
 },
 {
@@ -363,7 +376,7 @@ const GUIDE = [
   <li><b>파동형</b>: 오르락내리락 반복, 구매가 이상인 반차가 여럿.</li>
   <li><b>하락형</b>: 주 내내 계속 떨어짐 → 다른 사람 섬에 팔러 가야 함.</li>
 </ul>
-<div class="tip">💡 웹 검색으로 <b>"Turnip Prophet"</b> 같은 무 가격 예측기를 찾아 일요일 구매가와 매일 가격을 입력하면 패턴을 예측해줘요.</div>
+<div class="tip">💡 <a href="#/turnip-log">무 가격 기록장</a>에 일요일 구매가와 매일 가격을 적으면 패턴을 추측하고, 예상 이익을 계산해 줘요. 정확한 확률은 기록장에서 Turnip Prophet으로 바로 넘겨 볼 수 있어요.</div>
 <div class="warn">⚠️ 스위치 시간을 <b>과거로 되돌리면 무가 썩어요.</b> 시간여행하는 경우 주의!</div>
 <p class="muted small">무 보관: 무는 주머니·수납에 넣을 수 없어서 땅이나 집 바닥에 내려놓아 보관해요(겹쳐 놓기 가능).</p>`
 },
@@ -407,7 +420,7 @@ const GUIDE = [
 <h3>모으는 법</h3>
 <ul>
   <li><b>너굴 마일+</b>: 너굴폰 앱의 과제 5개, 완료하면 바로 새 과제가 생겨요. 하루 첫 완료는 보너스 ×2.</li>
-  <li><b>너굴 마일 업적</b>: 낚시 횟수, 기증 수, 집 증축 등 누적 목표.</li>
+  <li><b>너굴 마일 업적</b>: 낚시 횟수, 기증 수, 집 증축 등 누적 목표. 96개 전체 목록: <a href="#/achievements">너굴 마일 업적</a></li>
   <li>안내소 <b>너굴 포트</b>에서 매일 출석 보상.</li>
 </ul>
 <h3>우선 구매 추천</h3>
@@ -550,6 +563,7 @@ const GUIDE = [
   <li>땅의 <b>✖ 금 간 자리</b>를 삽으로 파면 화석. 하루 보통 4개.</li>
   <li>박물관에서 <b>감정</b>해야 종류를 알 수 있어요. 새 것은 기증, 중복은 너굴 상점·친구와 교환.</li>
   <li>마일 여행권 무인도에서도 화석이 나와요.</li>
+  <li>73종 전체 목록과 기증 체크: <a href="#/fossil-list">화석 목록</a></li>
   <li>2.0 이후 비 온 다음 날에는 ✖ 자리에서 <b>토용 조각</b>이 나오기도 해요 → <a href="#/gyroids">토용</a></li>
 </ul>`
 },
@@ -566,7 +580,7 @@ const GUIDE = [
   <li>첫 방문 시 진품 하나를 기증하면 박물관 2층에 <b>미술관</b>이 열려요.</li>
   <li>몇몇 작품은 <b>항상 진품</b>(가품이 없는 작품)이에요.</li>
 </ul>
-<div class="tip">💡 '모동숲 가품 구별'로 검색하면 작품별 비교 이미지를 찾을 수 있어요. 가품을 사면 부엉이 기증을 거절해요(되팔 수 없고 버려야 함).</div>`
+<div class="tip">💡 <a href="#/art-list">미술품 목록</a>에서 가품이 있는 작품과 항상 진품인 작품을 확인하고 기증한 작품을 체크할 수 있어요. 가품을 사면 부엉이 기증을 거절해요(되팔 수 없고 버려야 함).</div>`
 },
 {
   id: "flowers",
@@ -636,6 +650,7 @@ const GUIDE = [
   <li><b>너굴 상점</b>: 매일 1개 DIY 레시피 판매 + 레시피 세트.</li>
   <li><b>시즌 재료</b>: 벚꽃잎·눈송이·단풍잎 등 시즌 재료를 처음 주우면 관련 레시피가 생기기도 해요.</li>
 </ul>
+<p>👉 레시피 이름이나 재료로 찾기: <a href="#/recipes">DIY 레시피 검색 (924개)</a></p>
 <div class="tip">💡 3.0부터 <b>집 수납에 있는 재료로 바로 제작</b>할 수 있고, <b>한 번에 최대 10개</b>까지 묶어서 만들 수 있어요. 오늘의 핫 아이템 대량 제작이 훨씬 편해졌어요.</div>`
 },
 {
@@ -669,7 +684,7 @@ const GUIDE = [
 <tr><td>금 물뿌리개</td><td>섬 평가 5성 달성</td></tr>
 <tr><td>금 새총</td><td>풍선 300개 쏘기 후 금색 풍선</td></tr>
 </table></div>
-<p class="muted small">제작에 <b>금광석</b>이 필요해요. 바위에서 드물게 나오고, 마일 여행권 '금광석 섬'에서 많이 얻을 수 있어요.</p>`
+<p class="muted small">재료는 모두 <b>금광석 1개 + 해당 도구</b>예요 (<a href="#/recipes/금">레시피 검색</a>). 바위에서 드물게 나오고, 마일 여행권 '금광석 섬'에서 많이 얻을 수 있어요.</p>`
 },
 {
   id: "cooking",
@@ -760,6 +775,70 @@ const GUIDE = [
 <p class="muted small">기본은 <b>이번 달·북반구</b>. '이번 달까지' 표시가 붙은 생물은 다음 달에 사라지니 먼저 잡으세요. 체크한 생물은 이 기기에 저장돼요.</p>
 <div data-widget="critters"></div>
 <p class="muted small">데이터: npm 'animal-crossing' 패키지(MIT). 저스틴·레온 가격은 1.5배로 계산한 값이에요.</p>`
+},
+
+/* ───────── 도구 페이지 (검색·기록) ───────── */
+{
+  id: "recipes",
+  cat: "craft",
+  title: "DIY 레시피 검색 (924개) — 재료·얻는 곳",
+  summary: "레시피 이름이나 재료로 찾기, 배운 레시피 체크",
+  tags: ["레시피 검색", "레시피", "DIY", "재료", "제작", "만드는 법", "recipe", "작업대", "시즌 레시피", "배운 레시피"],
+  body: `
+<p class="muted small">이름·영문명·재료·얻는 곳으로 찾을 수 있어요. 예: <code>금광석</code> → 금광석이 들어가는 모든 레시피, <code>부옥</code> → 부옥에게 받는 레시피. 맨 위 통합 검색창에 레시피 이름을 쳐도 나와요.</p>
+<div data-widget="recipes"></div>
+<p class="muted small">'주민 (○○ 주민)'은 그 성격의 주민이 집에서 만들고 있을 때 알려 주는 레시피예요. 데이터: npm 'animal-crossing' 패키지(MIT, 2.0 기준 — 3.0 신규 레시피는 빠져 있어요).</p>`
+},
+{
+  id: "turnip-log",
+  cat: "money",
+  title: "무 가격 기록장 — 패턴 추측·이익 계산",
+  summary: "일요일 구매가와 매일 오전·오후 가격을 기록하면 패턴과 이익을 보여 줌",
+  tags: ["무 가격 기록", "무 기록", "무 계산기", "무 예측", "turnip calculator", "turnip prophet", "무 패턴", "이익 계산"],
+  body: `
+<p class="muted small">이번 주 가격을 칸에 적으면 바로 저장돼요(이 기기). 매주 일요일에 새 칸이 열리고 지난주 기록은 아래에 쌓여요. 패턴 설명은 <a href="#/turnips">무 주식</a> 글을 참고하세요.</p>
+<div data-widget="turnips"></div>`
+},
+{
+  id: "art-list",
+  cat: "collect",
+  title: "미술품 목록 (43점) — 가품 있는 작품·기증 체크",
+  summary: "가품이 있는 27점과 항상 진품인 16점, 실제 작품명",
+  tags: ["미술품 목록", "미술품", "가품", "진품", "명화", "조각", "여욱", "art", "fake", "모나리자", "기증"],
+  body: `
+<p class="muted small">'항상 진품' 작품은 여욱에게서 안심하고 사도 돼요. '가품 있음'은 진품과 그림 속 디테일이 다른 가짜가 있어요 → <a href="#/redd">여욱 공략</a></p>
+<div data-widget="art"></div>`
+},
+{
+  id: "fossil-list",
+  cat: "collect",
+  title: "화석 목록 (73종) — 기증 체크",
+  summary: "공룡 세트별 화석 이름과 판매가",
+  tags: ["화석 목록", "화석", "공룡", "fossil list", "티라노", "기증 체크", "화석 세트"],
+  body: `
+<p class="muted small">중복 화석은 팔거나 친구와 교환하세요. 체크하면 이 기기에 저장돼요.</p>
+<div data-widget="fossils"></div>`
+},
+{
+  id: "kk-songs",
+  cat: "collect",
+  title: "K.K. 노래 목록 (107곡) — 신청용 제목·모은 노래 체크",
+  summary: "토요일 공연 신청용 한국어 제목, 콘서트에서만 받을 수 있는 곡",
+  tags: ["KK 노래", "K.K. 노래", "노래 목록", "음반", "신청곡", "노래 제목", "song", "music", "숨겨진 곡", "콘서트"],
+  body: `
+<p class="muted small">토요일 저녁 K.K.에게 "신청곡이 있어요"를 고르고 제목을 그대로 입력하면 그 곡을 불러 주고 음반을 줘요. '콘서트에서만' 곡은 너굴 쇼핑에서 살 수 없어요.</p>
+<div data-widget="songs"></div>`
+},
+{
+  id: "achievements",
+  cat: "money",
+  title: "너굴 마일 업적 (96개) — 남은 업적·받은 마일",
+  summary: "업적별 단계 목표와 마일, 한 번이면 끝나는 쉬운 업적",
+  tags: ["업적", "너굴 마일 업적", "마일 업적", "achievements", "nook miles", "칭호", "쉬운 업적", "마일 모으기"],
+  body: `
+<p class="muted small">단계 칸의 '목표 → 마일'을 눌러 받은 단계까지 체크하세요. <b>한 번이면 끝</b> 업적(함정에 빠지기, 말벌에 쏘이기 등)은 쉬운 마일이에요.</p>
+<div data-widget="achievements"></div>
+<p class="muted small">업적 이름 대신 달성 조건을 한국어로 적었어요.</p>`
 },
 
 /* ───────── 방문객 ───────── */

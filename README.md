@@ -9,6 +9,11 @@
 - **이번 달 이벤트**: 접속한 달에 맞춰 놓치면 안 되는 것 표시
 - **주민 도감**: 413명 — 종·성격·생일·말버릇, 오늘 생일 표시
 - **생물 도감**: 물고기·곤충·해산물 200종 — 이번 달·지금 시각·막차 필터, 잡은 생물 체크
+- **DIY 레시피 검색**: 924개 — 재료·얻는 곳·시즌, 배운 레시피 체크
+- **무 가격 기록장**: 주간 가격 기록, 패턴 추측, 예상 이익, Turnip Prophet 연결
+- **우리 섬 주민 표시**: 홈 화면에 다가오는 생일 D-day
+- **수집 체크리스트**: 미술품 43점(가품 여부·실제 작품명), 화석 73종, K.K. 노래 107곡, 너굴 마일 업적 96개
+- **즐겨찾기·최근 본 글**
 - 분류별 보기, 모바일·다크 모드 지원, 홈 화면 앱 설치·오프라인 지원
 
 ## 📱 앱처럼 쓰기 (홈 화면에 추가)
@@ -26,7 +31,7 @@
 ```
 
 ## 데이터
-주민·생물 목록(`villagers.js`, `critters.js`)은 npm 패키지 [animal-crossing](https://www.npmjs.com/package/animal-crossing) (MIT)의 데이터로 `tools/build_data.py`가 만듭니다.
+주민·생물·레시피·미술품·화석·노래·업적 목록(`villagers.js`, `critters.js`, `recipes.js`, `collections.js`)은 npm 패키지 [animal-crossing](https://www.npmjs.com/package/animal-crossing) (MIT)의 데이터로 `tools/build_data.py`, `tools/build_extra.py`가 만듭니다. 업적 조건과 실제 미술품 한국어명은 직접 옮겼어요.
 
 ## 사이트 보기
 Settings → Pages → Branch `main` / `(root)` 를 켜면 `https://hunsak.github.io/acnh-guide/` 에서 볼 수 있어요.

@@ -30,10 +30,13 @@
   const today = new Date();
   const isToday = (v) => v.month === today.getMonth() + 1 && v.day === today.getDate();
 
+  const mine = () => new Set(store.get("acnh-mine", []));
   function villagerCard(v) {
-    return `<div class="vcard">
+    const isMine = mine().has(v.en);
+    return `<div class="vcard ${isMine ? "mine" : ""}">
       <div class="vhead"><b>${isToday(v) ? "🎂 " : ""}${esc(v.ko)}</b> <span class="muted small">${esc(v.en)}</span>
         <span class="gender ${v.gender === "♂" ? "m" : "f"}">${v.gender}</span></div>
+      <button class="minebtn" data-mine="${esc(v.en)}" aria-pressed="${isMine}">${isMine ? "🏠 우리 섬 주민" : "＋ 우리 섬 주민으로"}</button>
       <div class="small"><span class="tag">${esc(v.species)}</span><span class="tag">${esc(v.pers)}</span>
         ${v.ver !== "1.0.0" ? `<span class="tag new">${v.ver === "2.0.0" ? "2.0 추가" : "산리오"}</span>` : ""}</div>
       <div class="small muted">생일 ${v.month}월 ${v.day}일 · 취미 ${esc(v.hobby)} · 말버릇 “${esc(v.phrase)}”</div>
@@ -41,7 +44,7 @@
   }
 
   function villagers(root, arg) {
-    const state = { q: arg || "", species: "전체", pers: "전체", month: "전체" };
+    const state = { q: arg || "", species: "전체", pers: "전체", month: "전체", mineOnly: false };
     root.innerHTML = `
       <div class="filters">
         <input type="search" class="finput" placeholder="이름·종·성격·말버릇 (초성 가능)" value="${esc(state.q)}" data-f="q">
@@ -49,25 +52,43 @@
         <select data-f="pers"><option value="전체">모든 성격</option>${opts(uniq(V.map((v) => v.pers)))}</select>
         <select data-f="month"><option value="전체">모든 생일</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}월 생일</option>`).join("")}</select>
       </div>
+      <div class="filters checks"><label><input type="checkbox" data-f="mineOnly"> 🏠 우리 섬 주민만 보기</label></div>
       <p class="muted small" data-count></p>
       <div class="vgrid" data-list></div>`;
     const draw = () => {
+      const my = mine();
       const list = V.filter((v) =>
+        (!state.mineOnly || my.has(v.en)) &&
         (state.species === "전체" || v.species === state.species) &&
         (state.pers === "전체" || v.pers === state.pers) &&
         (state.month === "전체" || v.month === +state.month) &&
         matches([v.ko, v.en, v.species, v.pers, v.phrase, v.hobby].join("|"), state.q));
       if (state.month !== "전체") list.sort((a, b) => a.day - b.day);
-      root.querySelector("[data-count]").textContent = `${list.length}명`;
+      root.querySelector("[data-count]").textContent = `${list.length}명 · 우리 섬 주민 ${my.size}명 (카드의 버튼으로 표시, 이 기기에 저장)`;
       root.querySelector("[data-list]").innerHTML = list.map(villagerCard).join("") ||
         `<p class="muted">조건에 맞는 주민이 없어요.</p>`;
     };
     root.addEventListener("input", (e) => {
       const f = e.target.dataset.f;
-      if (f) { state[f] = e.target.value; draw(); }
+      if (f) { state[f] = e.target.type === "checkbox" ? e.target.checked : e.target.value; draw(); }
     });
+    root.addEventListener("click", (e) => { if (e.target.dataset.mine) setTimeout(draw); });
     draw();
   }
+
+  // 우리 섬 주민 버튼 (도감·검색 결과 어디서나)
+  document.addEventListener("click", (e) => {
+    const en = e.target.dataset && e.target.dataset.mine;
+    if (!en) return;
+    const set = mine();
+    set.has(en) ? set.delete(en) : set.add(en);
+    if (set.size > 10 && set.has(en)) { set.delete(en); alert("섬 주민은 최대 10명이에요."); }
+    store.set("acnh-mine", [...set]);
+    const on = set.has(en);
+    e.target.textContent = on ? "🏠 우리 섬 주민" : "＋ 우리 섬 주민으로";
+    e.target.setAttribute("aria-pressed", on);
+    e.target.closest(".vcard").classList.toggle("mine", on);
+  });
 
   /* ───── 생물 ───── */
   // [종류, 이름, 영문명, 가격, 장소, 날씨, 그림자/속도, 북 월비트, 남 월비트, 시각 24자리, 시간 표기]
@@ -208,13 +229,25 @@
     const bitsOf = (c) => (hemi === "N" ? c.mN : c.mS);
     const leaving = C.filter((c) => bitsOf(c) !== 4095 && inMonth(bitsOf(c), m) && !inMonth(bitsOf(c), nextM(m)));
     const bdays = V.filter((v) => v.month === m).sort((a, b) => a.day - b.day);
+    const my = mine();
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const until = (v) => {
+      let d = new Date(now.getFullYear(), v.month - 1, v.day);
+      if (d < now) d = new Date(now.getFullYear() + 1, v.month - 1, v.day);
+      return Math.round((d - now) / 86400000);
+    };
+    const mineList = V.filter((v) => my.has(v.en)).map((v) => [v, until(v)]).sort((a, b) => a[1] - b[1]);
+    const myHtml = my.size
+      ? `<div class="month-item">🏠 우리 섬 주민 생일: ${mineList.slice(0, 3).map(([v, d]) =>
+          `<b>${esc(v.ko)}</b> ${v.month}/${v.day} <span class="tag ${d <= 7 ? "warnTag" : ""}">${d === 0 ? "오늘!" : "D-" + d}</span>`).join(" ")}</div>`
+      : `<div class="month-item muted small">🏠 <a href="#/villagers">주민 도감</a>에서 우리 섬 주민을 표시하면 생일을 미리 알려 줘요.</div>`;
     const todays = V.filter(isToday);
     return `
       <div class="month-item">🎣 <a href="#/critters">이번 달이 마지막인 생물 <b>${leaving.length}종</b></a>
         <span class="muted small">(${leaving.slice(0, 4).map((c) => esc(c.ko)).join(", ")}${leaving.length > 4 ? " …" : ""})</span></div>
       <div class="month-item">🎂 <a href="#/villagers">${m}월 생일 주민 ${bdays.length}명</a>
-        ${todays.length ? `<span class="small"> · 오늘: <b>${todays.map((v) => esc(v.ko)).join(", ")}</b></span>` : ""}</div>`;
+        ${todays.length ? `<span class="small"> · 오늘: <b>${todays.map((v) => esc(v.ko)).join(", ")}</b></span>` : ""}</div>` + myHtml;
   }
 
-  window.Widgets = { villagers, critters, searchExtra, monthlyExtra };
+  window.Widgets = { villagers, critters, searchExtra, monthlyExtra, util: { esc, matches, store, cho, norm } };
 })();
